@@ -1,0 +1,343 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-size: 14px;
+  font-family: 'League Spartan', sans-serif;
+  background-color: #f5f5f5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  background: rgba(255,255,255,1);
+  min-height: 100vh;
+}
+
+.header {
+  width: 100%;
+  height: 131px;
+  background: rgba(71,81,222,1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  position: relative;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-img {
+  width: 84px;
+  height: 84px;
+  background: url("../images/v13_67.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  border-radius: 50%;
+}
+
+.logo-text {
+  color: rgba(255,255,255,1);
+  font-family: 'League Spartan';
+  font-size: 16px;
+}
+
+.profile-pic img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.content {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  color: rgba(0,0,0,1);
+  font-family: 'Comfortaa';
+  font-weight: bold;
+  font-size: 36px;
+  text-align: center;
+  margin: 30px 0;
+}
+
+/* Breadcrumb */
+.breadcrumb{max-width:1200px;margin:10px auto;color:#6b6b6b;font-size:14px}
+.breadcrumb a{color:inherit}
+
+/* Filtros - Feature List */
+.filters{max-width:1200px;margin:0 auto 20px;padding:0 16px}
+#filter-form{display:flex;gap:12px;align-items:center}
+#filter-form label{font-weight:700}
+#filter-form select{padding:6px;border-radius:6px}
+#apply-filters{background:#2fb86b;color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+
+/* Badge de acessibilidade */
+.badge-access{display:inline-block;padding:4px 8px;background:#2fb86b;color:#fff;border-radius:12px;font-size:12px;margin-left:8px}
+
+/* Disclosure */
+.disclosure{margin-top:12px;border:1px solid #e6f4ef;padding:10px;border-radius:6px;background:#fbfffb}
+.disclosure summary{cursor:pointer}
+
+/* Cards refinement */
+.course-card{background:linear-gradient(180deg, rgba(178,228,242,0.8), rgba(255,255,255,0.6));padding:0}
+.course-info{padding:24px}
+.course-title{display:block;margin-top:6px}
+
+.courses-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.course-card {
+  display: flex;
+  background: rgba(178,228,242,0.58);
+  border-radius: 30px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+}
+
+.course-image {
+  width: 40%;
+  min-height: 300px;
+  background-size: cover;
+  background-position: center;
+}
+
+.course-info {
+  width: 60%;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.course-price {
+  font-family: 'Instrument Sans';
+  font-weight: bold;
+  font-size: 36px;
+  color: rgba(0,0,0,1);
+  margin-bottom: 15px;
+}
+
+.course-title {
+  font-family: 'Comfortaa';
+  font-weight: 500;
+  font-size: 36px;
+  color: rgba(0,0,0,1);
+  line-height: 1.2;
+}
+
+.back-button-container {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.back-button {
+  display: inline-block;
+  background: rgba(71,81,222,0.5);
+  color: rgba(0,0,0,1);
+  font-family: 'Comfortaa';
+  font-size: 24px;
+  padding: 15px 40px;
+  border-radius: 20px;
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+.back-button:hover {
+  background: rgba(71,81,222,0.8);
+}
+
+/* --- ESTILOS DE ACESSIBILIDADE E BOTÃO VOLTAR AO TOPO --- */
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(71, 81, 222, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+#back-to-top:hover {
+    background-color: rgba(71, 81, 222, 1);
+}
+
+.accessibility-menu-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+}
+
+.accessibility-toggle-btn {
+    background: rgba(71, 81, 222, 0.8);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.accessibility-bar {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.accessibility-bar.is-open {
+    display: flex;
+}
+
+.accessibility-bar button {
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+body.high-contrast { background: #000 !important; color: #fff !important; }
+body.high-contrast .container { background: #000 !important; }
+body.high-contrast .header,
+body.high-contrast .course-card { background: #000 !important; border: 1px solid #fff; }
+body.high-contrast .logo-text,
+body.high-contrast .section-title,
+body.high-contrast .course-price,
+body.high-contrast .course-title,
+body.high-contrast .back-button { color: #fff !important; }
+body.high-contrast .back-button { background: #000 !important; border: 1px solid #fff; }
+
+body.font-small { font-size: 12px; }
+body.font-small .logo-text { font-size: 14px; }
+body.font-small .section-title, body.font-small .course-price, body.font-small .course-title { font-size: 28px; }
+body.font-small .back-button { font-size: 20px; }
+
+body.font-normal { font-size: 14px; }
+body.font-normal .logo-text { font-size: 16px; }
+body.font-normal .section-title, body.font-normal .course-price, body.font-normal .course-title { font-size: 36px; }
+body.font-normal .back-button { font-size: 24px; }
+
+body.font-large { font-size: 16px; }
+body.font-large .logo-text { font-size: 18px; }
+body.font-large .section-title, body.font-large .course-price, body.font-large .course-title { font-size: 44px; }
+body.font-large .back-button { font-size: 28px; }
+
+/* --- Media Queries para responsividade (SEÇÃO CORRIGIDA) --- */
+@media (max-width: 992px) {
+  .course-card {
+      flex-direction: column;
+  }
+  .course-image, .course-info {
+      width: 100%;
+  }
+  .course-image {
+      min-height: 250px;
+      border-radius: 30px 30px 0 0;
+  }
+  .course-info {
+      padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+      height: 100px;
+  }
+  .logo-img {
+      width: 60px;
+      height: 60px;
+  }
+  .profile-pic img {
+      width: 70px;
+      height: 70px;
+  }
+  .section-title, .course-price, .course-title {
+      font-size: 28px;
+  }
+  .back-button {
+      font-size: 20px;
+      padding: 12px 30px;
+  }
+  /* Oculta a barra de acessibilidade lateral de desktop */
+  .accessibility-bar {
+      display: none;
+  }
+  .accessibility-bar.is-open {
+      display: flex;
+  }
+}
+
+@media (max-width: 576px) {
+  .header {
+      flex-direction: row; /* Mantém lado a lado em telas pequenas */
+      justify-content: space-between;
+      height: 90px;
+      padding: 0 15px;
+  }
+  .profile-pic img {
+    width: 60px;
+    height: 60px;
+  }
+  .section-title {
+      font-size: 24px;
+  }
+  .course-price, .course-title {
+      font-size: 22px;
+  }
+  .back-button {
+      font-size: 18px;
+      padding: 10px 25px;
+  }
+  /*
+    NÃO PRECISAMOS MAIS DAS REGRAS ANTIGAS DA BARRA AQUI,
+    POIS OS ESTILOS GLOBAIS JÁ CUIDAM DO COMPORTAMENTO FLUTUANTE.
+  */
+}

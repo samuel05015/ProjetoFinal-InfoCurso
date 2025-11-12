@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'League Spartan', sans-serif;
+  background-color: #fff;
+  color: #000;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Barra azul de lado a lado */
+.full-width-header {
+  background-color: rgba(71, 81, 222, 1);
+  width: 100vw; /* Garante que ocupe a largura toda da tela */
+  margin-left: calc(-50vw + 50%); /* Centraliza o conteúdo se houver overflow */
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  max-width: 1200px; /* Mantém o conteúdo alinhado com o resto da página */
+  margin: 0 auto;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-img {
+  width: 84px;
+  height: 84px;
+  background: url("../images/v63_139.png") center/cover no-repeat;
+  border-radius: 50%;
+}
+
+.logo-text {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.profile-icon img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.video-container {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.video-placeholder {
+  width: 100%;
+  padding-bottom: 56.25%; /* Proporção de 16:9 para vídeos */
+  height: 0;
+  background: url("../images/v63_149.png") center/cover no-repeat;
+  border-radius: 10px;
+  position: relative;
+}
+
+.video-title {
+  font-family: 'Comfortaa', cursive;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #000;
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+
+.video-description {
+  font-family: 'Comfortaa', cursive;
+  font-weight: 400; /* Um pouco mais leve para leitura */
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+.video-description ul {
+  padding-left: 20px;
+  margin: 15px 0;
+}
+
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.action-button {
+  display: block;
+  padding: 18px;
+  border-radius: 20px;
+  font-family: 'Comfortaa', cursive;
+  font-size: 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.complete-button {
+  background-color: rgba(0, 0, 0, 1);
+  color: #fff;
+}
+
+.complete-button:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.back-button {
+  background-color: rgba(71, 81, 222, 0.5);
+  color: #000;
+}
+
+.back-button:hover {
+  background-color: rgba(71, 81, 222, 0.7);
+}
+
+
+/* --- ESTILOS CORRIGIDOS PARA ACESSIBILIDADE E BOTÃO VOLTAR AO TOPO --- */
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(71, 81, 222, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+#back-to-top:hover {
+    background-color: rgba(71, 81, 222, 1);
+}
+
+.accessibility-menu-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+}
+
+.accessibility-toggle-btn {
+    background: rgba(71, 81, 222, 0.8);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.accessibility-bar {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.accessibility-bar.is-open {
+    display: flex;
+}
+
+.accessibility-bar button {
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Estilos de alto contraste */
+body.high-contrast { background: #000 !important; color: #fff !important; }
+body.high-contrast .full-width-header { background-color: #000 !important; border-bottom: 1px solid #fff; }
+body.high-contrast .logo-text,
+body.high-contrast .video-title,
+body.high-contrast .video-description,
+body.high-contrast .back-button { color: #fff !important; }
+body.high-contrast .back-button { background-color: #000 !important; border: 1px solid #fff; }
+body.high-contrast .complete-button { background-color: #fff !important; color: #000 !important; }
+
+/* Estilos para o tamanho da fonte */
+body.font-small .video-title { font-size: 1.5rem; }
+body.font-small .video-description { font-size: 1rem; }
+body.font-small .action-button { font-size: 1.2rem; }
+
+body.font-normal .video-title { font-size: 1.8rem; }
+body.font-normal .video-description { font-size: 1.2rem; }
+body.font-normal .action-button { font-size: 1.5rem; }
+
+body.font-large .video-title { font-size: 2.2rem; }
+body.font-large .video-description { font-size: 1.5rem; }
+body.font-large .action-button { font-size: 1.8rem; }
+
+
+/* Media Queries para Responsividade */
+@media (max-width: 768px) {
+  .header-content {
+    padding: 10px 15px;
+  }
+  .logo-img {
+    width: 60px;
+    height: 60px;
+  }
+  .profile-icon img {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    display: none; /* Esconde o texto do logo para ganhar espaço */
+  }
+  .header-content {
+    padding: 10px;
+  }
+  .video-placeholder {
+    height: auto; /* Deixa o aspect-ratio cuidar da altura */
+  }
+}
